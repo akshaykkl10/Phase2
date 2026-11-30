@@ -1,72 +1,99 @@
 import '../styles/main.css';
-// import ProjectCard from "./ProjectCard";
 import IssueCard from '../components/IssueCard';
 import EmptyState from '../components/EmptyState';
-import { useState } from 'react';
-import { filterIssue } from '@/utils/utils';
-import type { Issue, IssuePriority, IssueStatus } from '@/types';
-import FilterInputs from '../components/FilterOptions';
-import AddIssue from '../components/AddIssueDialogue';
-import { getIssues } from '@/utils/issueutils';
-
-const initIssues = await getIssues();
+import { useIssues } from '@/hooks/useIssues';
+import LoadingState from '@/components/common/LoadingState';
+import ErrorState from '@/components/common/ErrorState';
+import { useDocTitle } from '@/hooks/useDocTitle';
+import { useSearchParams } from 'react-router';
+import FilterInputs from '@/components/FilterOptions';
+import { useDebounce } from '@/hooks/useDebounce';
+import { filterIssues } from '@/hooks/issueFilters';
 
 export default function Issues() {
-    const [search, setSearch] = useState('');
-    const [status, setStatus] = useState('');
-    const [priority, setPriority] = useState('');
-    const [isSortStatus, setSortStatus] = useState(false);
-    const [issues, setState] = useState<Issue[]>(initIssues);
-    const renderissues = filterIssue(search, status as IssueStatus, priority as IssuePriority, isSortStatus as boolean, issues);
+    useDocTitle('Issues');
+    const issueState = useIssues();
+    const [searchParams, setSearchParams] = useSearchParams();
+    const search = searchParams.get("search") ?? "";
+    const status = searchParams.get("status") ?? "";
+    const priority = searchParams.get("priority") ?? "";
+    const isSortStatus = searchParams.get("sortByStatus") === "true";
+    const debouncedSearch = useDebounce(search, 250);
+
+    function updateFilter(name: string, value: string) {
+        const nextParams = new URLSearchParams(searchParams);
+        if (value) {
+            nextParams.set(name, value);
+        } else {
+            nextParams.delete(name);
+        }
+        setSearchParams(nextParams, { replace: true });
+    }
+
+    function clearFilters() {
+        const nextParams = new URLSearchParams(searchParams);
+        nextParams.delete("search");
+        nextParams.delete("status");
+        nextParams.delete("priority");
+        nextParams.delete("sortByStatus");
+        setSearchParams(nextParams, { replace: true });
+    }
+
+    const visibleIssues = filterIssues(issueState.issues, {
+        search: debouncedSearch,
+        status,
+        priority,
+        sortByStatus: isSortStatus,
+    });
+
+    if (issueState.loading) {
+        return <LoadingState />
+    }
+    if (issueState.error) {
+        return (
+            <ErrorState
+                message={issueState.error}
+                onRetry={() => {
+                    issueState.reload();
+                }}
+            />
+        );
+    }
     return (
         <main>
             <section>
-                <h2>Welcome !</h2>
+                <FilterInputs
+                    search={search}
+                    setSearch={value => updateFilter("search", value)}
+                    status={status}
+                    setStatus={value => updateFilter("status", value)}
+                    priority={priority}
+                    setPriority={value => updateFilter("priority", value)}
+                    isSortStatus={isSortStatus}
+                    setSortStatus={value => updateFilter("sortByStatus", value ? "true" : "")}
+                    onClear={clearFilters}
+                />
             </section>
-            {/* <section id='projects'>
-                {projects.length ? (
-                    <>                
-                        <div className="project-heading">
-                            <h2>Projects</h2>
-                        </div>
-                        <div className="project-grid">
-                            {projects.map(project => (
-                                <ProjectCard title={project}/>
-                            ))}
-                        </div>
-                    </>
-                ):(
-                    <EmptyState title='No Projects' description='You have no Projects.'/>
-                )}
-            </section> */}
-
-            {issues.length ? (
+            {visibleIssues.length ? (
                 <>
-                
                     <section id='issues'>
                         <div className="issue-heading">
                             <h2>Issues</h2>
-                            <div className='add-issue-div'>
-                                <AddIssue setState={setState} issues={issues}/>
-                            </div>
-                            <div className='filter-inputs'>
-                                <FilterInputs 
-                                    search={search} setSearch={setSearch} 
-                                    status={status} setStatus={setStatus} 
-                                    priority={priority} setPriority={setPriority}
-                                    isSortStatus={isSortStatus} setSortStatus={setSortStatus}
-                                />
-                            </div>
                         </div>
                         <div className="issue-grid">
-                            {renderissues.map(renderissue => (
-                                <IssueCard issue={renderissue} key={renderissue.id} setState={setState} issues={issues}/>
+                            {visibleIssues.map(issue => (
+                                <IssueCard issue={issue} key={issue.id} />
                             ))}
                         </div>
                     </section>
                 </>
-            ):(
+            ): issueState.issues.length === 0 ? (
                 <EmptyState title='No issues currently' description='You have no issues to work on.'/>
+            ) : (
+                <EmptyState
+                    title='No matching issues'
+                    description='Try changing or clearing the search and filters.'
+                />
             )}
         </main>
     )

@@ -1,4 +1,3 @@
-import { login } from "@/api/apiClient";
 
 export async function loginSubmit(event: React.FormEvent<HTMLFormElement>){
     event.preventDefault();

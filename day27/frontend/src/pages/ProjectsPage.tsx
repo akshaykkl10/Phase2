@@ -1,5 +1,4 @@
 import '../styles/main.css';
-import { projects }  from "../data";
 import ProjectCard from "../components/ProjectCard";
 import EmptyState from '../components/EmptyState';
 

@@ -1,4 +1,4 @@
-import { getIssues } from "@/utils/issueutils";
+import { getIssues } from "@/hooks/useIssues";
 import { Link, useParams } from "react-router";
 
 const issues = await getIssues()

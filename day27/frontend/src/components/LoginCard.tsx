@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
-import { loginSubmit } from "@/utils/authutils";
+import { loginSubmit } from "@/hooks/authutils";
 
 export default function LoginCard() {
     return(

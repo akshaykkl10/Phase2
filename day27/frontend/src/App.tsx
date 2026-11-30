@@ -6,9 +6,9 @@ import NotFoundPage from './pages/NotFoundPage'
 import AuthLayout from './layout/AuthLayout'
 import LoginCard from './components/LoginCard'
 import RegisterCard from './components/RegisterCard'
-import Projects from './pages/ProjectsPage'
+// import Projects from './pages/ProjectsPage'
 import Issues from './pages/IssuesPage'
-import IssueDetail from './components/IssueDetail'
+// import IssueDetail from './components/IssueDetail'
 
 function App() {
 
@@ -21,9 +21,9 @@ function App() {
       <Route path='/' element={<AppLayout />}>
         <Route index element={ <Dashboard/ >}/>
         <Route path='/dashboard' element={ <Dashboard/ >}/>
-        <Route path='/projects' element={ <Projects/ >}/>
+        {/* <Route path='/projects' element={ <Projects/ >}/> */}
         <Route path='issues' element={ <Issues/ >} />
-        <Route path='/issues/:id' element={<IssueDetail />}/>
+        {/* <Route path='/issues/:id' element={<IssueDetail />}/> */}
       </Route>
       <Route path='*' element={<NotFoundPage />}/>
     </Routes>

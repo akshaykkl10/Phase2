@@ -1,3 +1,5 @@
+import { Button } from "./ui/button";
+
 interface FilterProps {
     search: string;
     setSearch: (search: string) => void;
@@ -7,36 +9,34 @@ interface FilterProps {
     setPriority: (priority: string) => void;
     isSortStatus: boolean;
     setSortStatus: (isSortStatus: boolean) => void;
+    onClear: () => void;
 }
 
 
-export default function FilterInputs({search, setSearch, status, setStatus, priority, setPriority, isSortStatus, setSortStatus}: FilterProps) {
-    function clearFilters() {
-        setSearch('');
-        setStatus('');
-        setPriority('');
-        setSortStatus(false);
-    }
+export default function FilterInputs({search, setSearch, status, setStatus, priority, setPriority, isSortStatus, setSortStatus, onClear}: FilterProps) {
     return(
         <>
-        <input type="search" name="search" id="search-input" onChange={(event) => setSearch(event.target.value)} placeholder='search' value={search}/>
+        <label htmlFor="search-input">Search issues:</label>
+        <input type="search" name="search" id="search-input" onChange={(event) => setSearch(event.target.value)} placeholder='Title, description, project, or person' value={search}/>
         <label htmlFor="status-input">Status:</label>
         <select name="status" id="status-input" onChange={(event) => setStatus(event.target.value)} value={status}>
-            <option value=""></option>
-            <option value="in progress">In progress</option>
-            <option value="todo">Todo</option>
-            <option value="done">Done</option>
+            <option value="">All statuses</option>
+            <option value="OPEN">Open</option>
+            <option value="IN_PROGRESS">In progress</option>
+            <option value="RESOLVED">Resolved</option>
+            <option value="CLOSED">Closed</option>
         </select>
         <label htmlFor="priority-input">Priority:</label>
         <select name="priority" id="priority-input" onChange={(event) => setPriority(event.target.value)} value={priority}>
-            <option value=""></option>
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
+            <option value="">All priorities</option>
+            <option value="LOW">Low</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="HIGH">High</option>
+            <option value="URGENT">Urgent</option>
         </select>
         <label htmlFor="project-sort">Sort by status: </label>
-        <input className="border-blue-300 rounded h-4 w-4" type="checkbox" name="projectSort" id="project-sort" onChange={() => setSortStatus(!isSortStatus)} checked={isSortStatus}/>
-        <button onClick={clearFilters}>Clear Filters</button>
+        <input className="border-blue-300 rounded h-4 w-4" type="checkbox" name="projectSort" id="project-sort" onChange={(event) => setSortStatus(event.target.checked)} checked={isSortStatus}/>
+        <Button type="button" onClick={onClear}>Clear Filters</Button>
         </>
     )
 }
