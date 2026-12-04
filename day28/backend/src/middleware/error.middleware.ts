@@ -41,7 +41,7 @@ export function errorHandler(
             return;
         }
         if(error.message == 'INVALID_USER') {
-            response.status(409).json({
+            response.status(401).json({
                  error: {
                      code: "INVALID_USER",
                      message: "The email is not registered."
@@ -50,7 +50,7 @@ export function errorHandler(
             return;
         }
         if(error.message == 'WRONG_PASSWORD') {
-            response.status(409).json({
+            response.status(401).json({
                  error: {
                      code: "WRONG_PASSWORD",
                      message: "The password is incorrect."
