@@ -62,6 +62,7 @@ export class AuthService {
         debug(`Payload created ${typeof payload}`)
         return {
             id: payload.id,
+            name: await repository.getUser(payload.email).then(user => user?.name || ''),
             email: payload.email,
             role: payload.role
         }
