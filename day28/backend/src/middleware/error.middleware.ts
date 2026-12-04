@@ -41,6 +41,26 @@ export function errorHandler(
             next()
             return;
         }
+        if(error.message == 'INVALID_USER') {
+            response.status(409).json({
+                 error: {
+                     code: "INVALID_USER",
+                     message: "The email is not registered."
+                 }
+            }); 
+            next()
+            return;
+        }
+        if(error.message == 'WRONG_PASSWORD') {
+            response.status(409).json({
+                 error: {
+                     code: "WRONG_PASSWORD",
+                     message: "The password is incorrect."
+                 }
+            }); 
+            next()
+            return;
+        }
         if(error.message == 'TICKET_NOT_FOUND') {
             response.status(409).json({
                  error: {
