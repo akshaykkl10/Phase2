@@ -38,7 +38,6 @@ export function errorHandler(
                      message: "The email is already registered."
                  }
             }); 
-            next()
             return;
         }
         if(error.message == 'INVALID_USER') {
@@ -48,7 +47,6 @@ export function errorHandler(
                      message: "The email is not registered."
                  }
             }); 
-            next()
             return;
         }
         if(error.message == 'WRONG_PASSWORD') {
@@ -57,8 +55,7 @@ export function errorHandler(
                      code: "WRONG_PASSWORD",
                      message: "The password is incorrect."
                  }
-            }); 
-            next()
+            });
             return;
         }
         if(error.message == 'TICKET_NOT_FOUND') {
