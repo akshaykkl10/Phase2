@@ -1,5 +1,5 @@
 import type React from "react";
-import type { Issue, IssuePriority, IssueStatus } from "../types";
+import type { Issue, Priority, Status } from "@/types";
 import { createIssueSchema } from "../zod/issueSchema";
 import { ZodError } from "zod";
 
@@ -33,9 +33,9 @@ export function handleSubmit({event, setState, issueId = 'None',  setOpen, setEr
     const formdata = new FormData(form);
     const title = formdata.get('title') as string;
     const description = formdata.get('description') as string;
-    const status = formdata.get('status') as IssueStatus;
+    const status = formdata.get('status') as Status;
     const project = formdata.get('project') as string;
-    const priority = formdata.get('priority') as IssuePriority;
+    const priority = formdata.get('priority') as Priority;
     const assignee = formdata.get('assignee') as string;
     const dueDate = formdata.get('duedate') as string;
 

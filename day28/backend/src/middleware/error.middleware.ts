@@ -75,7 +75,6 @@ export function errorHandler(
                      message: "Your Session Expired. Please login again."
                  }
             }); 
-            next()
             return;
         }
         if(error.message == 'TOKEN_INVALID') {
@@ -85,7 +84,6 @@ export function errorHandler(
                      message: "Your token is invalid."
                  }
             }); 
-            next()
             return;
         }
         if(error.message == 'FORBIDDEN') {
@@ -95,12 +93,11 @@ export function errorHandler(
                      message: "You lack permissions for this action."
                  }
             }); 
-            next()
             return;
         }
         response.status(500).json({
             error: {
-                code: "UNKNOWN ERROR",
+                code: error.message,
                 message: error.message
             }
         }); 

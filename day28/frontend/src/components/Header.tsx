@@ -1,7 +1,9 @@
 import viteLogo from '../assets/vite.svg'
 import ProfieAvatar from "./ProfileAvatar"
 import '../styles/header.css'
+import { useAuth } from '@/context/AuthContext';
 export default function Header() {
+    const {user, logout} = useAuth();
     return (
         <header className="header">
             <img src={viteLogo} alt="Profile Badge" />
@@ -12,7 +14,10 @@ export default function Header() {
                     <li>About</li>
                 </ul>
             </nav>
-            <ProfieAvatar name='Akshay Kumar P' />
+            <div className='logout-button' onClick={logout}>Logout</div>
+            <div className='profile-avatar'>
+                <ProfieAvatar name={user?.name || 'User'} />
+            </div>
         </header>
     )
 }

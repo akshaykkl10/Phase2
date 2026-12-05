@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { APIClient } from "@/api/apiClient";
+import { APIClient, APIError } from "@/api/apiClient";
 import type { IssueSummary, PaginatedResponse } from "./apiTypes";
+import { useAuth } from "@/context/AuthContext";
 
 interface UseIssuesResult {
     issues: IssueSummary[];
@@ -19,6 +20,7 @@ export function useIssues(): UseIssuesResult {
         setRequestNumber(current => current + 1);
     }, []);
 
+    const {token, setAuthError} = useAuth();
     useEffect(() => {
         const controller = new AbortController();
 
@@ -27,18 +29,23 @@ export function useIssues(): UseIssuesResult {
             setError(null);
 
             try {
-                const response: PaginatedResponse<IssueSummary> = await APIClient(
+                const response: PaginatedResponse<IssueSummary> = await APIClient<PaginatedResponse<IssueSummary>>(
                     "/issues",
                     "GET",
                     {},
                     undefined,
                     controller.signal,
+                    token || undefined
                 );
                 setIssues(response.data);
             } catch (caught: unknown) {
                 if (controller.signal.aborted) return;
+                if(caught instanceof APIError) {
+                    setAuthError(caught.code);
+                    return;
+                }
                 setError(
-                    caught instanceof Error ? caught.message : "Could not load issues.",
+                    caught instanceof APIError ? caught.code : "Could not load issues.",
                 );
             } finally {
                 if (!controller.signal.aborted) setLoading(false);
@@ -47,7 +54,7 @@ export function useIssues(): UseIssuesResult {
 
         void loadIssues();
         return () => controller.abort();
-    }, [requestNumber]);
+    }, [requestNumber, token]);
 
     return { issues, loading, error, reload };
 }
