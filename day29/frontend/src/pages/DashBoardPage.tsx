@@ -11,17 +11,22 @@ export default function Dashboard() {
     const {user} = useAuth();
     const projectsState = useProjects();
     const issuesState = useIssues();
+    const isAdmin = user?.role === 'ADMIN';
 
-    if (projectsState?.loading || issuesState.loading) {
+    if ((isAdmin && projectsState.loading) || issuesState.loading) {
         return <LoadingState />
     }
-    const error: string | null = projectsState?.error ? issuesState.error ? 'Both projects and issues failed to load.' : null : null;
+    const error: string | null = isAdmin && projectsState.error && issuesState.error
+        ? 'Both projects and issues failed to load.'
+        : isAdmin
+            ? projectsState.error ?? issuesState.error
+            : issuesState.error;
     if (error) {
         return (
             <ErrorState
                 message={error}
                 onRetry={() => {
-                    projectsState?.reload();
+                    if (isAdmin) projectsState.reload();
                     issuesState.reload();
                 }}
             />

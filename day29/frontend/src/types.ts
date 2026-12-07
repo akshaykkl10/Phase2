@@ -1,5 +1,5 @@
-export type Priority = 'Low' | 'Medium' | 'High';
-export type Status = 'Todo' | 'In Progress' | 'Done';
+export type Priority = 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
+export type Status = 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED';
 export type Role = 'ADMIN' | 'AGENT' | 'USER';
 
 export interface UserSummary {
@@ -17,10 +17,24 @@ export interface Issue {
     description: string;
     priority: Priority;
     status: Status;
+    project: {
+        name: string;
+    };
     createdat: string; // ISO 8601 date string
     updatedat: string; // ISO 8601 date string
     created_by: UserSummary;
     assigned_to: UserSummary | null;
+}
+
+export interface IssueForm {
+    id: string;
+    title: string;
+    description: string;
+    priority: Priority;
+    status: Status;
+    project: string;
+    assignee: string;
+    dueDate: string;
 }
 
 export interface PaginationMeta {
@@ -45,4 +59,11 @@ export interface AuthUser {
 export interface LoginResponse {
   data: AuthUser;
   token: string;
+}
+
+export type CreateIssueRequest = {
+  title: string;
+  description: string;
+  priority: Priority;
+  project: string;
 }

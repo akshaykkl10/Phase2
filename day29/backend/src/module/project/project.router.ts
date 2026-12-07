@@ -12,7 +12,7 @@ const controller = new ProjectController()
 export const debug = createDebug('route:projects')
 
 projectRoutes.use(authUser)
-projectRoutes.use(requireRole)
+// projectRoutes.use(requireRole)
 projectRoutes.post('/',validate({body: createProjectSchema}), controller.createProject)
 projectRoutes.get('/', validate({query: paginationQuerySchema}),controller.listProjects)
 projectRoutes.get('/:id', validate({params: projectIdParamSchema}), controller.showProjectById)

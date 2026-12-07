@@ -33,6 +33,11 @@ function App() {
            </RequireRole>
            }
         />
+        <Route path='/admin' element={
+          <RequireRole allowedRoles={['ADMIN']}>
+            <Dashboard />
+          </RequireRole>
+        } />
         <Route path='issues' element={ <Issues/ >} />
         {/* <Route path='/issues/:id' element={<IssueDetail />}/> */}
       </Route>

@@ -1,7 +1,6 @@
 import z from "zod";
 
 export const createIssueSchema = z.object({
-    id: z.string(),
     title: z.string({
         message: "Title is required."
     }).trim().min(1, {
@@ -15,15 +14,11 @@ export const createIssueSchema = z.object({
     }).trim().min(1, {
         message: "Enter characters for Description."
     }).max(5000, {
-        
         message: "Description exceeded 5000 characters."
     }),
-    status: z.enum(['Todo', 'In Progress', 'Done'], {
-        message: " Status must be 'Todo' | 'In Progress' | 'Done'"
-    }),
 
-    priority: z.enum(['Low', 'Medium', 'High'], {
-        message: " Priority must be 'Low' | 'Medium' | 'High'"
+    priority: z.enum(['LOW', 'MEDIUM', 'HIGH', 'URGENT'], {
+        message: " Priority must be 'Low' | 'Medium' | 'High' | 'Urgent'"
     }),
 
     project: z.string({
@@ -34,24 +29,4 @@ export const createIssueSchema = z.object({
         message: "Project exceeded 5000 characters."
     }),
 
-    assignee: z.string({
-        message: "Assignee is required."
-    }).trim().min(1, {
-        message: "Enter characters for Assignee."
-    }).max(500, {
-        message: "Assignee exceeded 5000 characters."
-    }),
-    
-    dueDate: z.string({
-        message: "Due Date is required."
-    }).refine((dateStr) => {
-        const date = new Date(dateStr);
-        const today = new Date();
-        const nextyear = new Date(today);
-        nextyear.setFullYear(today.getFullYear() + 1);
-        today.setHours(0, 0, 0, 0)
-        return date >= today && date <= nextyear;
-    }, {
-        message: "Due Date must be in 1 year from today.",
-    })
 })

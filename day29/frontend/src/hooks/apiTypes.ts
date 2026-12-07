@@ -27,7 +27,5 @@ export interface IssueSummary {
     updatedat: string; // ISO 8601 date string
     created_by: UserSummary & { role: Role };
     assigned_to: (UserSummary & { role: Role }) | null;
-    project: {
-        name: string;
-    };
+    project:  string;
 }

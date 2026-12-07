@@ -1,4 +1,4 @@
-import type { IssueSummary } from "./apiTypes";
+import type { Issue } from "@/types";
 
 export interface IssueFilters {
     search: string;
@@ -7,7 +7,7 @@ export interface IssueFilters {
     sortByStatus: boolean;
 }
 
-export function filterIssues(issues: IssueSummary[], filters: IssueFilters): IssueSummary[] {
+export function filterIssues(issues: Issue[], filters: IssueFilters): Issue[] {
     const query = filters.search.trim().toLocaleLowerCase();
     const filtered = issues.filter(issue => {
         const searchableFields = [

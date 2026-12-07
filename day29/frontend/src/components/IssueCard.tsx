@@ -9,11 +9,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import type { IssueSummary } from "@/hooks/apiTypes";
+import type { Issue } from "@/types";
 
 
 type IssueCardProps = {
-    issue: IssueSummary;
+    issue: Issue;
 }
 
 const colourStyles: Record<string, string> = {
@@ -24,14 +24,14 @@ const colourStyles: Record<string, string> = {
     gray: "bg-gray-100 text-gray-700 dark:bg-gray-950 dark:text-gray-300"
 };
 
-const statusLabels: Record<IssueSummary["status"], string> = {
+const statusLabels: Record<Issue["status"], string> = {
     OPEN: "Open",
     IN_PROGRESS: "In progress",
     RESOLVED: "Resolved",
     CLOSED: "Closed",
 };
 
-const priorityLabels: Record<IssueSummary["priority"], string> = {
+const priorityLabels: Record<Issue["priority"], string> = {
     LOW: "Low",
     MEDIUM: "Medium",
     HIGH: "High",
@@ -53,7 +53,7 @@ export default function IssueCard({ issue }: IssueCardProps) {
         ? "?"
         : assignee
             .split(" ")
-            .reduce((result, word) => result + (word[0] || ""), "")
+            .reduce((result: string, word: string) => result + (word[0] || ""), "")
             .slice(0, 3)
             .toUpperCase();
 

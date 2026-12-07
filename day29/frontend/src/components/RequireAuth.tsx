@@ -2,7 +2,6 @@ import { useAuth } from "@/context/AuthContext";
 import { Link} from "react-router";
 export default function RequireAuth({ children }: { children: React.ReactNode }) {
     const {isLoading, user, authError} = useAuth();
-    console.log('RequireAuth: isLoading:', isLoading, 'user:', user, 'authError:', authError);
     if (isLoading) {
         return <div>Loading...</div>;
     }

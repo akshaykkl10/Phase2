@@ -9,6 +9,7 @@ import { useSearchParams } from 'react-router';
 import FilterInputs from '@/components/FilterOptions';
 import { useDebounce } from '@/hooks/useDebounce';
 import { filterIssues } from '@/hooks/issueFilters';
+import AddIssueDialogue from '@/components/AddIssueDialogue';
 
 export default function Issues() {
     useDocTitle('Issues');
@@ -61,6 +62,9 @@ export default function Issues() {
     }
     return (
         <main>
+            <section>
+                <AddIssueDialogue setState={issueState.setIssues} />
+            </section>
             <section>
                 <FilterInputs
                     search={search}

@@ -10,12 +10,11 @@ interface UseProjectsResult {
     reload: () => void;
 }
 
-export function useProjects(): UseProjectsResult | null {
+export function useProjects(): UseProjectsResult {
     const [projects, setProjects] = useState<ProjectSummary[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [requestNumber, setRequestNumber] = useState(0);
-    const user = useAuth().user;
     const reload = useCallback(() => {
         setRequestNumber(current => current + 1);
     }, []);
@@ -28,26 +27,28 @@ export function useProjects(): UseProjectsResult | null {
             setError(null);
 
             try {
-                if (user?.role == 'ADMIN') {
-                    const response: PaginatedResponse<ProjectSummary> = await APIClient(
-                        "/projects",
-                        "GET",
-                        {},
-                        undefined,
-                        controller.signal,
-                        token || undefined
-                    );
-                    setProjects(response.data);
-                }
+                const response: PaginatedResponse<ProjectSummary> = await APIClient(
+                    "/projects",
+                    "GET",
+                    {},
+                    undefined,
+                    controller.signal,
+                    token || undefined
+                );
+                setProjects(response.data);
             } catch (caught: unknown) {
 
                 if (controller.signal.aborted) return;
-                if(caught instanceof APIError) {
+                if (caught instanceof APIError && caught.status === 401) {
                     setAuthError(caught.code);
                     return;
                 }
                 setError(
-                    caught instanceof Error ? caught.message : "Could not load projects.",
+                    caught instanceof APIError
+                        ? caught.code
+                        : caught instanceof Error
+                            ? caught.message
+                            : "Could not load projects.",
                 );
             } finally {
                 if (!controller.signal.aborted) setLoading(false);
@@ -56,10 +57,7 @@ export function useProjects(): UseProjectsResult | null {
         
         void loadProjects();
         return () => controller.abort();
-    }, [requestNumber, token]);
-    
-    if (user?.role !== 'ADMIN') {
-        return null;
-    }
+    }, [requestNumber, token, setAuthError]);
+
     return { projects, loading, error, reload };
 }

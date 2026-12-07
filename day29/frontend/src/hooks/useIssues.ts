@@ -1,17 +1,19 @@
 import { useCallback, useEffect, useState } from "react";
 import { APIClient, APIError } from "@/api/apiClient";
-import type { IssueSummary, PaginatedResponse } from "./apiTypes";
+import type { PaginatedResponse } from "./apiTypes";
 import { useAuth } from "@/context/AuthContext";
+import type { Issue } from "@/types";
 
 interface UseIssuesResult {
-    issues: IssueSummary[];
+    issues: Issue[];
+    setIssues: React.Dispatch<React.SetStateAction<Issue[]>>;
     loading: boolean;
     error: string | null;
     reload: () => void;
 }
 
 export function useIssues(): UseIssuesResult {
-    const [issues, setIssues] = useState<IssueSummary[]>([]);
+    const [issues, setIssues] = useState<Issue[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [requestNumber, setRequestNumber] = useState(0);
@@ -29,7 +31,7 @@ export function useIssues(): UseIssuesResult {
             setError(null);
 
             try {
-                const response: PaginatedResponse<IssueSummary> = await APIClient<PaginatedResponse<IssueSummary>>(
+                const response: PaginatedResponse<Issue> = await APIClient<PaginatedResponse<Issue>>(
                     "/issues",
                     "GET",
                     {},
@@ -40,12 +42,16 @@ export function useIssues(): UseIssuesResult {
                 setIssues(response.data);
             } catch (caught: unknown) {
                 if (controller.signal.aborted) return;
-                if(caught instanceof APIError) {
+                if (caught instanceof APIError && caught.status === 401) {
                     setAuthError(caught.code);
                     return;
                 }
                 setError(
-                    caught instanceof APIError ? caught.code : "Could not load issues.",
+                    caught instanceof APIError
+                        ? caught.code
+                        : caught instanceof Error
+                            ? caught.message
+                            : "Could not load issues.",
                 );
             } finally {
                 if (!controller.signal.aborted) setLoading(false);
@@ -54,7 +60,7 @@ export function useIssues(): UseIssuesResult {
 
         void loadIssues();
         return () => controller.abort();
-    }, [requestNumber, token]);
+    }, [requestNumber, token, setAuthError]);
 
-    return { issues, loading, error, reload };
+    return { issues, setIssues, loading, error, reload };
 }

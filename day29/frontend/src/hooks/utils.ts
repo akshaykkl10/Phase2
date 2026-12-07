@@ -1,7 +1,8 @@
 import type React from "react";
-import type { Issue, Priority, Status } from "@/types";
+import type { CreateIssueRequest, Issue, Priority } from "@/types";
 import { createIssueSchema } from "../zod/issueSchema";
 import { ZodError } from "zod";
+import addIssue from "@/api/issue";
 
 export function filterIssue(searchInput: string, statusFilter: string, priorityFilter: string, isSortStatus: boolean, issues: Issue[]) {
     const filtered =  issues.filter(issue => {
@@ -21,60 +22,49 @@ export function filterIssue(searchInput: string, statusFilter: string, priorityF
 interface Submission {
     event: React.FormEvent<HTMLFormElement>;
     setState:React.Dispatch<React.SetStateAction<Issue[]>>;
-    issueId?: string;
     setOpen: (open: boolean)=> void;
     setErrors: (errors: Record<string, string[]>) => void
+    token: string | undefined;
 }
 
 
-export function handleSubmit({event, setState, issueId = 'None',  setOpen, setErrors}: Submission) {
+export async function  handleSubmit({event, setState, setOpen, setErrors, token}: Submission) {
     event.preventDefault();
     const form = event.currentTarget;
     const formdata = new FormData(form);
-    const title = formdata.get('title') as string;
-    const description = formdata.get('description') as string;
-    const status = formdata.get('status') as Status;
-    const project = formdata.get('project') as string;
-    const priority = formdata.get('priority') as Priority;
-    const assignee = formdata.get('assignee') as string;
-    const dueDate = formdata.get('duedate') as string;
+    const title = String(formdata.get('title') ?? '');
+    const description = String(formdata.get('description') ?? '');
+    const project = String(formdata.get('project') ?? '');
+    const priority = String(formdata.get('priority') ?? '') as Priority;
 
-    // if(!title?.trim() || !description?.trim() || !project?.trim() || !priority?.trim() || !assignee?.trim() || !dueDate?.trim()) return
-    
-    const newIssue: Issue = {
-        id:issueId=='None'?crypto.randomUUID():issueId,
+    const newIssue: CreateIssueRequest = {
         title,
         description,
-        status: issueId=='None'?'Todo': status,
         priority,
         project,
-        assignee,
-        dueDate
     };
     try {
-        console.log(newIssue)
         const validatedIssue = createIssueSchema.parse(newIssue)
-        if(issueId == 'None'){
-            setState((prevIssues: Issue[]) => [
-                ...prevIssues,
-                validatedIssue
-            ]);
-        } else {
-            setState((prevIssues: Issue[]) => [
-                ...prevIssues.flatMap((prevIssue) => {
-                    if(prevIssue.id == validatedIssue.id) return validatedIssue
-                    return prevIssue
-                })
-                
-            ]);
-        }
+        const createdIssue = await addIssue(validatedIssue, token);
+        setState(prevIssues => [...prevIssues, createdIssue]);
+        setErrors({});
         form.reset();
-        if(setOpen)setOpen(false);
+        setOpen(false);
 
     } catch (error) {
         if(error instanceof ZodError) {
-            console.log(error.flatten().fieldErrors)
-            setErrors(error.flatten().fieldErrors)
+            const errorsByField: Record<string, string[]> = {};
+            for (const issue of error.issues) {
+                const field = issue.path[0];
+                if (typeof field === "string") {
+                    (errorsByField[field] ??= []).push(issue.message);
+                }
+            }
+            setErrors(errorsByField);
+        } else {
+            setErrors({
+                form: [error instanceof Error ? error.message : "Could not create the issue."],
+            });
         }
     }
 

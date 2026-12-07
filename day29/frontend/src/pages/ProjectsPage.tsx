@@ -3,10 +3,18 @@ import ProjectCard from "../components/ProjectCard";
 import EmptyState from '../components/EmptyState';
 import { useProjects } from '@/hooks/useProjects';
 import { useDocTitle } from '@/hooks/useDocTitle';
+import LoadingState from '@/components/common/LoadingState';
+import ErrorState from '@/components/common/ErrorState';
 
 export default function Projects() {
     useDocTitle('Projects');
     const projects = useProjects();
+    if (projects?.loading) {
+        return <LoadingState />;
+    }
+    if (projects?.error) {
+        return <ErrorState message={projects.error} onRetry={projects.reload} />;
+    }
     return (
         <main>
             <section>
