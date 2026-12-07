@@ -1,7 +1,7 @@
 import type { CreateIssueRequest, Issue } from "@/types";
 import { APIClient } from "./apiClient";
 
-export default async function addIssue(issue: CreateIssueRequest, token: string | undefined): Promise<Issue> {
+export default async function addIssue(issue: CreateIssueRequest, token: string | null): Promise<Issue> {
     const response = await APIClient<{ data: Issue }>(
         '/issues',
         'POST',

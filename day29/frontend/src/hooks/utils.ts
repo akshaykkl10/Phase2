@@ -24,7 +24,7 @@ interface Submission {
     setState:React.Dispatch<React.SetStateAction<Issue[]>>;
     setOpen: (open: boolean)=> void;
     setErrors: (errors: Record<string, string[]>) => void
-    token: string | undefined;
+    token: string | null;
 }
 
 

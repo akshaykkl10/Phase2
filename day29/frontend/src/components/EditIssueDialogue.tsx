@@ -6,13 +6,13 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { handleSubmit } from "@/hooks/utils";
-import type { IssueForm } from "@/types";
+import type { Issue } from "@/types";
 import type React from "react";
 import { useState } from "react";
 
 interface EditIssueProp {
-    setState: React.Dispatch<React.SetStateAction<IssueForm[]>>;
-    issue: IssueForm
+    setState: React.Dispatch<React.SetStateAction<Issue[]>>;
+    issue: Issue
 }
 export default function EditIssue({setState, issue}: EditIssueProp) {
     const [open, setOpen] = useState(false)
@@ -25,7 +25,7 @@ export default function EditIssue({setState, issue}: EditIssueProp) {
                 <DialogHeader>
                 <DialogTitle>Edit Issue details</DialogTitle>
                 <form onSubmit={(event) => {
-                    handleSubmit({event, setState, issueId: issue.id, setOpen, setErrors})
+                    handleSubmit({event, setState, setOpen, setErrors, token: null})
                 }} id="add-issue-form">
                     <label htmlFor="title-input">Title</label>
                     <input className="border border-default-medium border-black/50" type="text" name="title" id="title-input" defaultValue={issue.title}/>
