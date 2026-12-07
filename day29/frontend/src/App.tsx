@@ -4,13 +4,13 @@ import AppLayout from './layout/AppLayout'
 import Dashboard from './pages/DashBoardPage'
 import NotFoundPage from './pages/NotFoundPage'
 import AuthLayout from './layout/AuthLayout'
-import LoginCard from './components/LoginCard'
-import RegisterCard from './components/RegisterCard'
+import LoginCard from './components/LoginCard/LoginCard'
+import RegisterCard from './components/RegisterCard/RegisterCard'
 import Projects from './pages/ProjectsPage'
 import Issues from './pages/IssuesPage'
-import RequireAuth  from './components/RequireAuth'
-import RequireRole from './components/RequireRole'
-// import IssueDetail from './components/IssueDetail'
+import RequireAuth  from './components/RequireAuth/RequireAuth'
+import RequireRole from './components/RequireRole/RequireRole'
+// import IssueDetail from './components/IssueDetail/IssueDetail'
 
 function App() {
 

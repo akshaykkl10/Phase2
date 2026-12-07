@@ -1,6 +1,6 @@
 import '../styles/appshell.css';
-import Header from "../components/Header"
-import SideBar from "../components/SideBar"
+import Header from "../components/Header/Header"
+import SideBar from "../components/SideBar/SideBar"
 import { Outlet } from 'react-router';
 export default function AppLayout() {
     return (<div className="appshell ">

@@ -1,15 +1,15 @@
 import '../styles/main.css';
-import IssueCard from '../components/IssueCard';
-import EmptyState from '../components/EmptyState';
+import IssueCard from '../components/IssueCard/IssueCard';
+import EmptyState from '../components/EmptyState/EmptyState';
 import { useIssues } from '@/hooks/useIssues';
-import LoadingState from '@/components/common/LoadingState';
-import ErrorState from '@/components/common/ErrorState';
+import LoadingState from '@/components/common/LoadingState/LoadingState';
+import ErrorState from '@/components/common/ErrorState/ErrorState';
 import { useDocTitle } from '@/hooks/useDocTitle';
 import { useSearchParams } from 'react-router';
-import FilterInputs from '@/components/FilterOptions';
+import FilterInputs from '@/components/FilterOptions/FilterOptions';
 import { useDebounce } from '@/hooks/useDebounce';
 import { filterIssues } from '@/hooks/issueFilters';
-import AddIssueDialogue from '@/components/AddIssueDialogue';
+import AddIssueDialogue from '@/components/AddIssueDialogue/AddIssueDialogue';
 
 export default function Issues() {
     useDocTitle('Issues');

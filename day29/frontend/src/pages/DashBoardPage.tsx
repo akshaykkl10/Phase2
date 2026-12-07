@@ -1,8 +1,8 @@
 import '../styles/main.css';
-import LoadingState from '@/components/common/LoadingState';
+import LoadingState from '@/components/common/LoadingState/LoadingState';
 import { useProjects } from '@/hooks/useProjects';
 import { useIssues } from '@/hooks/useIssues';
-import ErrorState from '@/components/common/ErrorState';
+import ErrorState from '@/components/common/ErrorState/ErrorState';
 import { useDocTitle } from '@/hooks/useDocTitle';
 import { useAuth } from '@/context/AuthContext';
 

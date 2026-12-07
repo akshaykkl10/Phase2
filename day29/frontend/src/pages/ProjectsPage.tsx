@@ -1,10 +1,10 @@
 import '../styles/main.css';
-import ProjectCard from "../components/ProjectCard";
-import EmptyState from '../components/EmptyState';
+import ProjectCard from "../components/ProjectCard/ProjectCard";
+import EmptyState from '../components/EmptyState/EmptyState';
 import { useProjects } from '@/hooks/useProjects';
 import { useDocTitle } from '@/hooks/useDocTitle';
-import LoadingState from '@/components/common/LoadingState';
-import ErrorState from '@/components/common/ErrorState';
+import LoadingState from '@/components/common/LoadingState/LoadingState';
+import ErrorState from '@/components/common/ErrorState/ErrorState';
 
 export default function Projects() {
     useDocTitle('Projects');

@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router'
-import '../styles/sidebar.css'
+import '../../styles/sidebar.css'
 import { useAuth } from '@/context/AuthContext';
 import type { Role } from '@/types';
 

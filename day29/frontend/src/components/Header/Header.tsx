@@ -1,6 +1,6 @@
-import viteLogo from '../assets/vite.svg'
-import ProfieAvatar from "./ProfileAvatar"
-import '../styles/header.css'
+import viteLogo from '../../assets/vite.svg'
+import ProfieAvatar from "../ProfileAvatar/ProfileAvatar"
+import '../../styles/header.css'
 import { useAuth } from '@/context/AuthContext';
 import { useNavigate } from 'react-router';
 export default function Header() {
