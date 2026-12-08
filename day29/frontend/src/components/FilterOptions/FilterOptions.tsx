@@ -19,7 +19,7 @@ export default function FilterInputs({search, setSearch, status, setStatus, prio
         <label htmlFor="search-input">Search issues:</label>
         <input type="search" name="search" id="search-input" onChange={(event) => setSearch(event.target.value)} placeholder='Title, description, project, or person' value={search}/>
         <label htmlFor="status-input">Status:</label>
-        <select name="status" id="status-input" onChange={(event) => setStatus(event.target.value)} value={status}>
+        <select name="status" id="status-input" onChange={(event) => setStatus(event.target.value)} value={status} defaultValue={status}>
             <option value="">All statuses</option>
             <option value="OPEN">Open</option>
             <option value="IN_PROGRESS">In progress</option>

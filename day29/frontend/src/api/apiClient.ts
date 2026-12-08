@@ -18,7 +18,7 @@ export async function APIClient<T>(
     headers: Record<string, string>, 
     body?: Record<string, string>,  
     signal?: AbortSignal, 
-    token?: string): Promise<T> {
+    token?: string | null): Promise<T> {
     const requestHeaders = new Headers(headers);
     if(token) {
         requestHeaders.set('Authorization', `Bearer ${token}`);
