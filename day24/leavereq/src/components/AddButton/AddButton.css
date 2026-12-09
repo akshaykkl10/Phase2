@@ -1,0 +1,39 @@
+.add-button {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #ffffff;
+    background-color: #2563eb;
+    font: inherit;
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1;
+    box-shadow: 0 4px 12px rgb(37 99 235 / 30%);
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.add-button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.add-button:focus-visible {
+    outline: 3px solid #bfdbfe;
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .add-button {
+        right: 1rem;
+        bottom: 1rem;
+    }
+}

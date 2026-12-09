@@ -1,0 +1,86 @@
+.leave-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+}
+
+.leave-card__meta_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.leave-card__meta_footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+}
+.leave-type {
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.leave-type--personal {
+    color: #6d28d9;
+    background: #f3e8ff;
+}
+
+.leave-type--sick {
+    color: #0f766e;
+    background: #ccfbf1;
+}
+
+.leave-card__days {
+    color: #64748b;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+}
+
+.leave-card__title {
+    margin: 0;
+    color: #0f172a;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.leave-card__description {
+    margin: 0.5rem 0 0;
+    color: #64748b;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.status-type {
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-type--pending {
+    color: #2883d9;
+    background: #e8feff;
+}
+
+.status-type--approved {
+    color: #58b622;
+    background: #edffe8;
+}
+
+.status-type--rejected {
+    color: #d92828;
+    background: #ffe8e8;
+}

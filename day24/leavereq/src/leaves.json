@@ -1,0 +1,34 @@
+[
+  {
+    "id": "leave-001",
+    "title": "Family vacation",
+    "description": "Time off to spend a few days with family.",
+    "days": 5,
+    "type": "PERSONAL",
+    "status": "REJECTED"
+  },
+  {
+    "id": "leave-002",
+    "title": "Medical leave",
+    "description": "Time off to recover from an illness.",
+    "days": 2,
+    "type": "SICK",
+    "status": "APPROVED"
+  },
+  {
+    "id": "leave-003",
+    "title": "Personal appointment",
+    "description": "A day away for a personal commitment.",
+    "days": 1,
+    "type": "PERSONAL",
+    "status": "PENDING"
+  },
+  {
+    "id": "leave-004",
+    "title": "Rest and recovery",
+    "description": "Time off to rest and recover.",
+    "days": 1,
+    "type": "SICK",
+    "status": "REJECTED"
+  }
+]
